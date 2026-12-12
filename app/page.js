@@ -8,103 +8,190 @@ const skills = [
   "SQL"
 ];
 
+const projects = [
+  {
+    number: "01",
+    title: "Smart Financial Literacy and Budget Planner",
+    description:
+      "A project designed to help people understand financial literacy, manage expenses and plan their budgets.",
+    tags: ["Financial Literacy", "Budget Planning"]
+  },
+  {
+    number: "02",
+    title: "Personal Portfolio Website",
+    description:
+      "A personal website created with Next.js to showcase my education, skills and projects.",
+    tags: ["Next.js", "Responsive Design"]
+  }
+];
+
 export default function Home() {
   return (
     <>
       <header className="site-header">
-        <h2>Deekshitha&apos;s Portfolio</h2>
+        <a className="brand" href="#home" aria-label="Deekshitha's Portfolio home">
+          <span className="brand-mark">D</span>
+          <span>Deekshitha<span className="brand-period">.</span></span>
+        </a>
         <nav aria-label="Main navigation">
-          <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+          <a className="nav-contact" href="#contact">Let&apos;s talk <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
       <main>
-        <section className="hero" id="home">
-          <div className="hero-text">
-            <p className="eyebrow">Hello, welcome to my portfolio!</p>
-            <h1>I&apos;m S Deekshitha</h1>
-            <h3>CSE (Data Science) Student</h3>
-            <p>
-              I am pursuing Computer Science and Engineering (Data Science) at
-              GCEM. I am interested in programming, data science, technology
-              and learning new skills.
+        <section className="hero page-width" id="home">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="status-dot" /> CSE (Data Science) Student</p>
+            <h1>Curious mind.<br /><span>Thoughtful code.</span></h1>
+            <p className="hero-intro">
+              Hello, I&apos;m <strong>S Deekshitha</strong> — a Computer Science and
+              Engineering student at GCEM, exploring the possibilities of data,
+              technology and creative problem-solving.
             </p>
-            <a href="#contact" className="button">Contact Me</a>
+            <div className="hero-actions">
+              <a href="#projects" className="button button-primary">Explore my work <span aria-hidden="true">↗</span></a>
+              <a href="#about" className="text-link">A little about me <span aria-hidden="true">↓</span></a>
+            </div>
+            <div className="hero-note">
+              <span className="note-line" />
+              <span>Always learning, always building.</span>
+            </div>
           </div>
-          <div className="profile-placeholder" role="img" aria-label="Profile photo placeholder">
-            SD
-            <span>Add your photo</span>
-          </div>
-        </section>
 
-        <section id="about" className="section">
-          <h2>About Me</h2>
-          <div className="content">
-            <p>
-              Hello! I am S Deekshitha, a Computer Science and Engineering
-              student specializing in Data Science at GCEM. I enjoy exploring
-              new technologies, improving my programming knowledge and
-              developing creative solutions to problems. My goal is to build
-              my technical skills and grow as a software professional.
-            </p>
-            <p><strong>College:</strong> GCEM</p>
-            <p><strong>Department:</strong> CSE (Data Science)</p>
-            <p><strong>Interests:</strong> Programming, Data Science and Technology</p>
-          </div>
-        </section>
-
-        <section id="skills" className="section">
-          <h2>My Technical Skills</h2>
-          <div className="skills">
-            {skills.map((skill) => <span key={skill}>{skill}</span>)}
+          <div className="hero-art" aria-label="S Deekshitha profile monogram" role="img">
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
+            <div className="portrait">
+              <span className="portrait-initials">SD</span>
+              <span className="portrait-caption">S. Deekshitha</span>
+            </div>
+            <div className="floating-card">
+              <span className="floating-icon" aria-hidden="true">✳</span>
+              <span>Learning<br />by building</span>
+            </div>
+            <span className="art-spark spark-one" aria-hidden="true">✳</span>
+            <span className="art-spark spark-two" aria-hidden="true">✦</span>
           </div>
         </section>
 
-        <section id="projects" className="section">
-          <h2>My Projects</h2>
-          <article className="project">
-            <h3>Smart Financial Literacy and Budget Planner</h3>
-            <p>
-              A project designed to help people understand financial literacy,
-              manage expenses and plan their budgets.
+        <div className="quick-facts" aria-label="At a glance">
+          <div><span className="fact-label">Currently</span><strong>Undergraduate student</strong></div>
+          <div><span className="fact-label">Specializing in</span><strong>Data Science</strong></div>
+          <div><span className="fact-label">Based at</span><strong>GCEM</strong></div>
+        </div>
+
+        <section id="about" className="section page-width">
+          <div className="section-heading">
+            <p className="eyebrow">01 / A little introduction</p>
+            <h2>About <span>me</span></h2>
+          </div>
+          <div className="about-grid">
+            <p className="about-lead">
+              I enjoy turning curiosity into useful things — one new concept,
+              one line of code, and one project at a time.
             </p>
-          </article>
-          <article className="project">
-            <h3>Personal Portfolio Website</h3>
-            <p>
-              A personal website created using Next.js to showcase my
-              education, skills and projects.
-            </p>
-          </article>
+            <div className="content">
+              <p>
+                I&apos;m S Deekshitha, a Computer Science and Engineering student
+                specializing in Data Science at GCEM. I enjoy exploring new
+                technologies, strengthening my programming skills and developing
+                thoughtful solutions to everyday problems.
+              </p>
+              <p>
+                My goal is to keep growing as a technologist and build a strong
+                foundation for a future in software and data.
+              </p>
+              <div className="about-details">
+                <div><span>College</span><strong>GCEM</strong></div>
+                <div><span>Department</span><strong>CSE (Data Science)</strong></div>
+                <div><span>Interests</span><strong>Programming · Data · Technology</strong></div>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <section id="contact" className="section">
-          <h2>Contact Me</h2>
-          <div className="content contact">
-            <p>
-              Email: <a href="mailto:YOUR_EMAIL@gmail.com">YOUR_EMAIL@gmail.com</a>
-            </p>
-            <p>
-              LinkedIn:{" "}
-              <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID/" target="_blank" rel="noreferrer">
-                Visit My LinkedIn Profile
+        <section id="skills" className="section skills-section">
+          <div className="page-width">
+            <div className="section-heading centered">
+              <p className="eyebrow">02 / Tools I&apos;m learning</p>
+              <h2>My technical <span>toolkit</span></h2>
+              <p className="section-intro">A growing set of skills I use to explore ideas and bring projects to life.</p>
+            </div>
+            <div className="skills">
+              {skills.map((skill, index) => (
+                <div className="skill" key={skill}>
+                  <span className="skill-index">0{index + 1}</span>
+                  <span>{skill}</span>
+                  <span className="skill-arrow" aria-hidden="true">↗</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="section page-width">
+          <div className="section-heading projects-heading">
+            <div>
+              <p className="eyebrow">03 / Selected work</p>
+              <h2>Things I&apos;ve <span>worked on</span></h2>
+            </div>
+            <p className="section-intro">Small steps, practical ideas, and plenty of room to grow.</p>
+          </div>
+          <div className="projects">
+            {projects.map((project) => (
+              <article className="project" key={project.number}>
+                <div className="project-topline">
+                  <span className="project-number">{project.number}</span>
+                  <span className="project-symbol" aria-hidden="true">↗</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="project-tags">
+                  {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <div className="page-width contact-inner">
+            <div>
+              <p className="eyebrow">04 / Get in touch</p>
+              <h2>Have an idea?<br /><span>Let&apos;s connect.</span></h2>
+              <p className="contact-copy">I&apos;m always happy to connect, learn and talk about technology.</p>
+            </div>
+            <div className="contact-card">
+              <p className="contact-label">Reach out</p>
+              <a href="mailto:YOUR_EMAIL@gmail.com" className="contact-link">
+                YOUR_EMAIL@gmail.com <span aria-hidden="true">↗</span>
               </a>
-            </p>
-            <p className="hint">
-              Update the email address and LinkedIn URL in <code>app/page.js</code>
-              with your real details.
-            </p>
+              <div className="contact-divider" />
+              <p className="contact-label">Find me on LinkedIn</p>
+              <a
+                href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID/"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-link"
+              >
+                Visit my profile <span aria-hidden="true">↗</span>
+              </a>
+              <p className="hint">Remember to replace the sample email and LinkedIn URL with your own.</p>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer>
-        <p>© 2026 S Deekshitha | Personal Portfolio</p>
-        <p>Built with Next.js</p>
+      <footer className="site-footer">
+        <a className="brand footer-brand" href="#home">
+          <span className="brand-mark">D</span>
+          <span>Deekshitha<span className="brand-period">.</span></span>
+        </a>
+        <p>© 2026 S Deekshitha <span>·</span> Made with curiosity.</p>
+        <a className="back-top" href="#home">Back to top ↑</a>
       </footer>
     </>
   );
